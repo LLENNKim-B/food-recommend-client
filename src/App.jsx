@@ -5,6 +5,9 @@ import Foot from './layouts/Foot';
 import Home from './modules/Home';
 import Rating from './modules/Rating';
 import Register from './auth/Register';
+import Login from './auth/Login';
+import AuthContainer from './layouts/AuthContainer';
+import Predict from './modules/Predict';
 
 const App = () => {
   return (
@@ -18,8 +21,13 @@ const App = () => {
             <Route path="/" element={<Home />} />
             <Route path="/rating" element={<Rating />} />
             <Route path="/register" element={<Register/>}/>
+            <Route path="/login" element={<Login/>}/>
             {/* ตัวอย่างหน้าเพิ่มเติม */}
-            {/* <Route path="/about" element={<About />} /> */}
+            <Route path="/food-recommend" element={
+              <AuthContainer>
+                <Predict/>
+              </AuthContainer>
+            }/>
           </Routes>
         </div>
 
